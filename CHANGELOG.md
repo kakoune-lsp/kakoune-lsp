@@ -1,5 +1,8 @@
 ## Unreleased
 
+Additions:
+- Default configuration for `vala`, using [`vala-language-server`](https://github.com/vala-lang/vala-language-server).
+
 ## 22.1.0 - 2026-12-30
 
 Additions:
