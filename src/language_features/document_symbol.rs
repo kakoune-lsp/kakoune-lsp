@@ -1225,7 +1225,9 @@ fn editor_breadcrumbs<T: Symbol<T>>(
         }
         breadcrumbs += symbol.name();
     }
-    breadcrumbs += " ";
+    if !breadcrumbs.is_empty() {
+        breadcrumbs += " ";
+    }
     let command = formatdoc!(
         "buffer {}
          try 'set-option window lsp_modeline_breadcrumbs {}'",
