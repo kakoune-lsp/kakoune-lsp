@@ -1550,6 +1550,7 @@ If no arguments are specified, 'error' is implied.
         types=${types#" "}
         # expand quoting, stores option in $@
         eval set -- "${kak_quoted_opt_lsp_inline_diagnostics}"
+        set -- $(printf '%s\n' "$@" | sort -t. -k1,1n -k2,2n)
 
         less_than() {
             line1=$1
@@ -1630,6 +1631,7 @@ If no arguments are specified, 'error' is implied.
                     break
                 fi
             else
+                $no_overlap || continue
                 prev="$current"
                 prev_no_overlap=$no_overlap
             fi
@@ -1641,7 +1643,7 @@ If no arguments are specified, 'error' is implied.
         fi
         if [ -z "$selection" ]; then #if nothing found past the cursor
             if $previous; then
-                selection="$current"
+                selection=${prev:-$current}
             else
                 selection="$first"
             fi
