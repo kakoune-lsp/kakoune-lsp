@@ -1550,6 +1550,7 @@ If no arguments are specified, 'error' is implied.
         types=${types#" "}
         # expand quoting, stores option in $@
         eval set -- "${kak_quoted_opt_lsp_inline_diagnostics}"
+        set -- $(printf '%s\n' "$@" | sort -t. -k1,1n -k2,2n)
 
         less_than() {
             line1=$1
