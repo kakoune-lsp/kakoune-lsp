@@ -6,6 +6,8 @@ Additions:
 Fixes:
 - Fix completion item menu text not updating sometimes after `completionItem/resolve`.
 - Fix text edits at the last line wrongly inserting at the last-but-one line (#907).
+- Fix hang when `rename-session` is run from a scratch buffer (#917).
+- An extra space has been removed from `%opt{lsp_modeline}` when the cursor is not inside a symbol.
 
 ## 22.0.0 - 2026-10-06
 

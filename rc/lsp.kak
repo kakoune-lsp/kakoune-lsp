@@ -627,6 +627,7 @@ define-command -hidden lsp-synchronously -params 1.. %{
 }
 
 declare-option -hidden str-list lsp_unless_blocked
+declare-option -hidden str lsp_short_circuit
 
 define-command -hidden lsp-unless-blocked -params 1.. %{
     try %{
@@ -634,7 +635,7 @@ define-command -hidden lsp-unless-blocked -params 1.. %{
         # server, we can simply ignore all requests that come from hooks. Testing for a file
         # is important to still allow KakEnd hooks.
         nop %val{buffile} %val{hook_param}
-        "lsp-nop-with-0%opt{lsp_servers}"
+        "lsp-nop-with-0%opt{lsp_servers}%opt{lsp_short_circuit}"
     } catch %{
         %opt{lsp_unless_blocked} %arg{@}
     }
@@ -1973,8 +1974,16 @@ hook -always global KakEnd .* %{
 try %{
     hook -group lsp-session-renamed global SessionRenamed .* %{
         lsp-if-running %{
-            lsp-exit
-            echo -debug -- LSP: INFO kak-lsp exiting because session was renamed
+            evaluate-commands -save-regs t %{
+                # TODO local scope for both
+                set-option global lsp_short_circuit false
+                set-register t %opt{lsp_unless_blocked}
+                set-option current lsp_unless_blocked
+                lsp-exit
+                set-option current lsp_unless_blocked %reg{t}
+                set-option global lsp_short_circuit ''
+                echo -debug -- LSP: INFO kak-lsp exiting because session was renamed
+            }
         }
         set-option global lsp_pid_file %{}
         set-option global lsp_fifo %{}
