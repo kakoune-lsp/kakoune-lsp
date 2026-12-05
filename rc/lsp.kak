@@ -1616,10 +1616,12 @@ If no arguments are specified, 'error' is implied.
             intersection_start=$(max $selection_start $start_line $start_column)
             intersection_end=$(min $selection_end $end_line $end_column)
             no_overlap=$(less_than $intersection_end $intersection_start && echo true || echo false)
-            range_is_after_selection=$(less_than $selection_start $end_line $end_column && echo true || echo false)
-            if "$range_is_after_selection" && {
+            range_is_greater_equal_selection=$(
+                ! less_than $end_line $end_column $selection_start && echo true || echo false
+            )
+            if "$range_is_greater_equal_selection" && {
                 $previous && $prev_no_overlap || $no_overlap
-            } then
+            } then {
                 #after the cursor
                 if $previous; then
                     selection="$prev"
@@ -1630,10 +1632,10 @@ If no arguments are specified, 'error' is implied.
                     # if a selection is found
                     break
                 fi
-            else
+            } else {
                 prev="$current"
                 prev_no_overlap=$no_overlap
-            fi
+            } fi
         done
         if [ -z "$first" ]; then
             # if nothing found
