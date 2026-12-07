@@ -114,6 +114,9 @@ map global object d '<a-semicolon>lsp-diagnostic-object error warning<ret>' -doc
 map global object D '<a-semicolon>lsp-diagnostic-object error<ret>' -docstring 'LSP errors'
 ----
 
+If the modeline displays the individual `%opt{lsp_modeline_...}` expressions literally, make sure `modelinefmt` is set with double quotes as shown above.
+Single-quoting the whole value preserves the nested expression instead of expanding `lsp_modeline` as intended.
+
 == Usage
 
 NOTE: Contents below corresponds to the master branch HEAD and could be slightly out-of-sync
