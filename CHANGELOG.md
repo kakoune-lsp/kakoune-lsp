@@ -1,4 +1,4 @@
-## Unreleased
+## 22.1.0 - 2026-12-30
 
 Additions:
 - Default configuration for XML, using `lemminx`.
